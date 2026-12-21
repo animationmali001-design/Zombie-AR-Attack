@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mali Kisè</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161618">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{--asphalt:#161618;--concrete:#2a2a2e;--line:#46464c;--paper:#f2efe8;--mute:#9a9aa2;--spray:#19d3ff;--tag:#ff3b4e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--asphalt);color:var(--paper);font-family:Archivo,system-ui,sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--spray);outline-offset:2px}
+.logo{font-family:'Permanent Marker',cursive;font-size:26px;letter-spacing:1px;transform:rotate(-3deg);display:inline-block}
+.logo b{color:var(--spray);font-weight:400}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;flex:none;min-height:8px}
+main{flex:1;min-height:0;position:relative}
+.feed{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.post{height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;background:#000;border-top:1px solid var(--line)}
+.post video{width:100%;height:100%;object-fit:contain;background:#000}
+.meta{position:absolute;left:0;right:76px;bottom:0;padding:48px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.8));pointer-events:none}
+.meta .u{font-weight:800;font-size:17px}
+.meta p{margin-top:4px;font-size:15px;max-width:60ch;overflow-wrap:anywhere}
+.meta small{color:var(--spray);display:block;margin-top:6px}
+.rail{z-index:3;position:absolute;right:8px;bottom:20px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.rail button{width:56px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;text-shadow:0 1px 4px #000}
+.rail i{font-style:normal;font-size:28px;line-height:1;width:48px;height:48px;border-radius:50%;background:rgba(22,22,24,.7);border:2px solid var(--line);display:grid;place-items:center}
+.rail .on i{border-color:var(--tag);color:var(--tag)}
+.rail .on.rp i{border-color:var(--spray);color:var(--spray)}
+nav{display:flex;justify-content:space-around;align-items:center;padding:8px 8px 10px;border-top:1px solid var(--line);background:var(--asphalt);flex:none}
+nav button{padding:8px 12px;font-weight:600;color:var(--mute)}
+nav button.on{color:var(--paper)}
+nav .plus{background:var(--spray);color:#001a21;font-weight:800;font-size:26px;line-height:1;padding:6px 20px;border-radius:6px;transform:rotate(-4deg);box-shadow:4px 4px 0 var(--tag)}
+.empty,.auth{height:100%;display:grid;place-content:center;gap:14px;padding:24px;text-align:center;justify-items:center}
+.empty h2,.auth h1{font-family:'Permanent Marker',cursive;font-weight:400;font-size:34px}
+.empty p{color:var(--mute);max-width:34ch}
+.auth{max-width:380px;margin:0 auto;width:100%;text-align:left;justify-items:stretch}
+.auth h1{font-size:46px;text-align:center;transform:rotate(-3deg)}
+.auth h1 b{color:var(--spray);font-weight:400}
+.auth p{color:var(--mute);text-align:center}
+input[type=text],input[type=email],input[type=password]{width:100%;padding:14px;background:var(--concrete);border:2px solid var(--line);border-radius:6px}
+.btn{background:var(--paper);color:var(--asphalt);font-weight:800;padding:14px 20px;border-radius:6px;text-align:center;display:block;width:100%}
+.btn.sp{background:var(--spray);color:#001a21}
+.btn.gh{background:transparent;color:var(--paper);border:2px solid var(--line)}
+.btn:disabled{opacity:.6}
+.err{color:var(--tag);min-height:1.2em;text-align:center;font-size:14px}
+.prof{height:100%;overflow-y:auto;padding:16px}
+.prof h2{font-family:'Permanent Marker',cursive;font-weight:400;font-size:28px}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tabs button{flex:1;padding:10px;border:2px solid var(--line);border-radius:6px;font-weight:600;color:var(--mute)}
+.tabs button.on{border-color:var(--spray);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.grid button{aspect-ratio:9/14;background:#000;position:relative;overflow:hidden;border-radius:4px}
+.grid video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.grid span{position:absolute;left:6px;bottom:4px;font-size:12px;font-weight:800;text-shadow:0 1px 3px #000}
+.av{width:44px;height:44px;border-radius:50%;background:var(--spray);color:#001a21;display:grid;place-items:center;font-weight:800;font-size:18px;overflow:hidden;flex:none;border:2px solid var(--line)}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.big{width:84px;height:84px;font-size:34px}
+.urow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.urow .i{flex:1;min-width:0;text-align:left}
+.urow .i b,.urow .i small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.urow small{color:var(--mute)}
+.sm{width:auto;padding:8px 16px;font-size:14px}
+.ftabs{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:5;pointer-events:none}
+.ftabs button{pointer-events:auto;padding:6px 14px;border-radius:20px;background:rgba(22,22,24,.8);font-weight:600;color:var(--mute);font-size:14px;border:2px solid transparent}
+.ftabs button.on{color:var(--paper);border-color:var(--spray)}
+.ph{display:flex;gap:16px;align-items:center}
+.stats{display:flex;gap:16px;margin:10px 0 14px;color:var(--mute);flex-wrap:wrap}
+.stats b{color:var(--paper)}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--concrete);width:100%;max-width:520px;max-height:85%;overflow-y:auto;border-radius:14px 14px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:12px;border-top:3px solid var(--spray)}
+.sheet h3{font-family:'Permanent Marker',cursive;font-weight:400;font-size:24px}
+.sheet label{display:grid;gap:4px;color:var(--mute);font-size:14px}
+.sheet video{width:100%;max-height:44vh;background:#000;border-radius:6px}
+.row{display:flex;gap:10px}
+.cm{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.cm b{color:var(--spray)}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--paper);color:var(--asphalt);padding:10px 16px;border-radius:6px;font-weight:600;z-index:40;max-width:90%;text-align:center}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .2s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}}
+
+header button{font-size:14px;color:var(--mute);padding:8px}
+.link{color:var(--spray);text-align:center;padding:8px;text-decoration:underline}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main id="mn"></main>
+<nav id="nv"></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// ====== À REMPLIR : Supabase > Project Settings > API ======
+const SUPABASE_URL='https://vsbfvofcrretuvjvmaxq.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZzYmZ2b2ZjcnJldHV2anZtYXhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2NzY0OTcsImV4cCI6MjExMzI1MjQ5N30.56udh4uoKIelmGS62Ijeyyy0H5eWe9DH7hb5PRFznIE';
+// ============================================================
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sb,me=null,state='loading',lastErr='',P={},V=[],L={},R={},C={},Fm={},Fr={};
+let tab='feed',ptab='mine',viewU=null,ftab='all',feedList=null,startId=null,muted=true,sig='',rs=false,cmRender=null,mode='login',aerr='';
+const url=p=>sb.storage.from('media').getPublicUrl(p).data.publicUrl;
+const hn=u=>(P[u]||{}).handle||'?',dn=u=>(P[u]||{}).name||hn(u);
+const isF=u=>(Fm[me]||[]).includes(u),fers=u=>Fr[u]||[];
+const find=id=>V.find(v=>v.id===id);
+const ext=v=>(v.mime||'').includes('mp4')?'mp4':(v.mime||'').includes('quicktime')?'mov':'webm';
+const grp=(a,k,v)=>{const m={};a.forEach(x=>(m[x[k]]=m[x[k]]||[]).push(x[v]));return m};
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2800)}
+function avH(u,c=''){const p=P[u]||{};return`<span class="av ${c}">${p.avatar?`<img src="${esc(url(p.avatar))}" alt="">`:esc((dn(u)[0]||'?').toUpperCase())}</span>`}
+
+async function load(){
+  const q=t=>sb.from(t).select('*').limit(5000);
+  const [p,v,l,r,c,f]=await Promise.all([q('profiles'),sb.from('videos').select('*').order('created_at',{ascending:false}).limit(300),q('likes'),q('reposts'),sb.from('comments').select('*').order('created_at').limit(5000),q('follows')]);
+  const bad=[p,v,l,r,c,f].find(x=>x.error);if(bad){lastErr=bad.error.message;return false}
+  P={};p.data.forEach(x=>P[x.id]=x);V=v.data;L=grp(l.data,'vid','uid');R=grp(r.data,'vid','uid');
+  C={};c.data.forEach(x=>(C[x.vid]=C[x.vid]||[]).push(x));Fm=grp(f.data,'follower','followee');Fr=grp(f.data,'followee','follower');return true}
+let rt;const reloadSoon=()=>{clearTimeout(rt);rt=setTimeout(async()=>{if(me&&await load())draw()},500)};
+async function setUser(s){me=s?s.user.id:null;if(!me){state='auth';draw();return}state='loading';draw();state=(await load())?'ok':'fail';viewU=me;draw()}
+
+const setH=(el,h)=>{if(el._h!==h){el.innerHTML=h;el._h=h}};
+function draw(){
+  const hd=$('#hd'),nv=$('#nv'),mn=$('#mn');
+  const msg=(h,p)=>{setH(hd,'');setH(nv,'');sig='';mn.innerHTML=`<div class="empty"><h2>${h}</h2><p>${p}</p></div>`};
+  if(state==='config')return msg('Configuration manquante','Ouvre le fichier index.html et colle ton URL et ta clé Supabase tout en haut du script.');
+  if(state==='nolib')return msg('Chargement impossible','Le module Supabase n’a pas pu se charger. Vérifie ta connexion, désactive ton bloqueur de pub et recharge la page.');
+  if(state==='loading')return msg('Chargement…','On branche le mur.');
+  if(state==='fail')return msg('Connexion impossible','Vérifie ta configuration Supabase et recharge. '+esc(lastErr));
+  if(state==='auth'){setH(hd,'');setH(nv,'');if($('#au')){$('#ae').textContent=aerr}else{sig='';mn.innerHTML=authV()}return}
+  if(!P[me]){setH(hd,`<span class="logo">Mali <b>Kisè</b></span><button data-a="out">Se déconnecter</button>`);setH(nv,'');if(!$('#jn')){sig='';mn.innerHTML=joinV()}return}
+  setH(hd,`<span class="logo">Mali <b>Kisè</b></span><button data-a="out">Se déconnecter</button>`);
+  setH(nv,`<button data-a="tab" data-t="feed" class="${tab==='feed'?'on':''}">Fil</button><button data-a="tab" data-t="search" class="${tab==='search'?'on':''}">Chercher</button><button class="plus" data-a="up" aria-label="Poster une vidéo">+</button><button data-a="tab" data-t="prof" class="${tab==='prof'?'on':''}">Profil</button>`);
+  if(tab==='feed'){
+    const l=vlist(),s='f'+ftab+(feedList||'')+l.map(v=>v.id).join();
+    if(s===sig&&$('#fd')){patch();return}
+    const y=$('#fd')?.scrollTop;sig=s;mn.innerHTML=feedV(l);setupFeed();
+    if(y&&!rs&&!startId&&$('#fd'))$('#fd').scrollTop=y;rs=false;
+  }else if(tab==='search'){sig='';if($('#sq'))srRender();else mn.innerHTML=searchV()}
+  else{sig='';mn.innerHTML=profV()}
+  if(cmRender)cmRender();
+}
+function authV(){const s=mode==='signup';return`<div class="auth" id="au"><h1>Mali <b>Kisè</b></h1><p>${s?'Crée ton compte pour rejoindre la crew.':'Content de te revoir.'}</p>
+<input type="email" id="em" placeholder="Email" autocomplete="email">
+<input type="password" id="pw" placeholder="Mot de passe (6 caractères min.)" autocomplete="${s?'new-password':'current-password'}">
+<div class="err" id="ae">${esc(aerr)}</div>
+<button class="btn sp" data-a="${s?'signup':'login'}">${s?'Créer mon compte':'Se connecter'}</button>
+<button class="link" data-a="amode">${s?'J’ai déjà un compte':'Pas de compte ? Inscris-toi'}</button></div>`}
+function joinV(){return`<div class="auth" id="jn"><h1>Mali <b>Kisè</b></h1><p>Choisis ton pseudo pour rejoindre la crew.</p>
+<input type="text" id="jh" placeholder="Pseudo (lettres, chiffres, _ .)" maxlength="20" autocomplete="off">
+<input type="text" id="jname" placeholder="Nom affiché (facultatif)" maxlength="30">
+<div class="err" id="je"></div><button class="btn sp" data-a="join">Rejoindre</button></div>`}
+const vlist=()=>feedList?V.filter(v=>feedList.includes(v.id)):ftab==='fol'?V.filter(v=>isF(v.uid)):V;
+function post(v){const l=L[v.id]||[],r=R[v.id]||[],c=C[v.id]||[];
+return`<section class="post" data-id="${v.id}"><video src="${esc(url(v.path))}" loop playsinline ${muted?'muted':''} data-a="tog"></video>
+<div class="meta"><div class="u"><button data-a="pu" data-u="${esc(v.uid)}" style="pointer-events:auto;font-weight:800;font-size:17px;text-align:left">${esc(dn(v.uid))} <span style="color:var(--mute);font-weight:400">@${esc(hn(v.uid))}</span></button>${v.uid!==me?` <button data-a="fol" data-u="${esc(v.uid)}" style="pointer-events:auto;border:2px solid var(--spray);border-radius:6px;padding:2px 10px;font-size:13px;margin-left:6px">${isF(v.uid)?'Abonné':'Suivre'}</button>`:''}</div>${v.caption?`<p>${esc(v.caption)}</p>`:''}<small data-rp>${r.length?`⟲ reposté ${r.length} fois`:''}</small></div>
+<div class="rail"><button data-a="like" class="${l.includes(me)?'on':''}"><i>♥</i>${l.length}</button>
+<button data-a="cm"><i>💬</i>${c.length}</button>
+<button data-a="rep" class="rp ${r.includes(me)?'on':''}"><i>⟲</i>${r.length}</button>
+<button data-a="share"><i>➦</i>Partager</button>
+<button data-a="dl"><i>⤓</i>Télécharger</button>
+<button data-a="snd"><i>${muted?'🔇':'🔊'}</i>Son</button>
+${v.uid===me?'<button data-a="rm"><i>🗑</i>Suppr.</button>':''}</div></section>`}
+function patch(){document.querySelectorAll('.post').forEach(p=>{const id=p.dataset.id,v=find(id);if(!v)return;const l=L[id]||[],r=R[id]||[],c=C[id]||[];
+  const a=p.querySelector('[data-a=like]');a.classList.toggle('on',l.includes(me));a.lastChild.textContent=l.length;
+  const b=p.querySelector('[data-a=rep]');b.classList.toggle('on',r.includes(me));b.lastChild.textContent=r.length;
+  p.querySelector('[data-a=cm]').lastChild.textContent=c.length;
+  p.querySelector('[data-rp]').textContent=r.length?`⟲ reposté ${r.length} fois`:'';
+  const f=p.querySelector('[data-a=fol]');if(f)f.textContent=isF(v.uid)?'Abonné':'Suivre'})}
+function feedV(l){const fo=ftab==='fol'&&!feedList,tabs=feedList?'':`<div class="ftabs"><button data-a="ft" data-t="all" class="${ftab==='all'?'on':''}">Pour toi</button><button data-a="ft" data-t="fol" class="${ftab==='fol'?'on':''}">Abonnements</button></div>`;
+  if(!l.length)return tabs+`<div class="empty"><h2>${fo?'Rien chez tes abonnements':'Le mur est vide'}</h2><p>${fo?'Cherche des créateurs et abonne-toi pour voir leurs vidéos ici.':'Personne n’a encore posé de vidéo. Sois le premier à taguer le fil.'}</p><button class="btn sp" style="max-width:260px" data-a="up">Poster une vidéo</button></div>`;
+  return tabs+`<div class="feed" id="fd">${l.map(post).join('')}</div>`}
+let io;
+function setupFeed(){const f=$('#fd');if(!f)return;io&&io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video');if(e.isIntersecting){v.muted=muted;v.play().catch(()=>{})}else v.pause()}),{root:f,threshold:.65});
+  f.querySelectorAll('.post').forEach(p=>io.observe(p));
+  if(startId){const p=f.querySelector(`[data-id="${startId}"]`);p&&p.scrollIntoView();startId=null}}
+function profV(){const u=viewU||me,p=P[u]||{},own=u===me,mine=V.filter(v=>v.uid===u),rp=V.filter(v=>(R[v.id]||[]).includes(u)),l=ptab==='mine'?mine:rp,lk=mine.reduce((a,v)=>a+(L[v.id]||[]).length,0);
+return`<div class="prof"><div class="ph">${avH(u,'big')}<div><h2>${esc(dn(u))}</h2><p style="color:var(--mute)">@${esc(hn(u))}</p></div></div>${p.bio?`<p style="margin-top:10px;overflow-wrap:anywhere">${esc(p.bio)}</p>`:''}<div class="stats"><span><b>${fers(u).length}</b> abonnés</span><span><b>${(Fm[u]||[]).length}</b> abonnements</span><span><b>${lk}</b> likes</span></div>${own?'<button class="btn gh" data-a="edit">Modifier le profil</button>':`<button class="btn ${isF(u)?'gh':'sp'}" data-a="fol" data-u="${esc(u)}">${isF(u)?'Abonné':'Suivre'}</button>`}<div class="tabs"><button data-a="pt" data-t="mine" class="${ptab==='mine'?'on':''}">Vidéos</button><button data-a="pt" data-t="rp" class="${ptab==='rp'?'on':''}">Reposts</button></div>${l.length?`<div class="grid">${l.map(v=>`<button data-a="open" data-id="${v.id}"><video src="${esc(url(v.path))}#t=0.1" preload="metadata" muted></video><span>♥ ${(L[v.id]||[]).length}</span></button>`).join('')}</div>`:'<div class="empty" style="height:auto;padding:40px 0"><p>Rien ici pour l’instant.</p></div>'}</div>`}
+function srRows(q){const us=Object.keys(P).filter(u=>u!==me&&(!q||hn(u).includes(q)||dn(u).toLowerCase().includes(q)));
+  return us.length?us.map(u=>`<div class="urow">${avH(u)}<button class="i" data-a="pu" data-u="${esc(u)}"><b>${esc(dn(u))}</b><small>@${esc(hn(u))} · ${fers(u).length} abonnés</small></button><button class="btn ${isF(u)?'gh':'sp'} sm" data-a="fol" data-u="${esc(u)}">${isF(u)?'Abonné':'Suivre'}</button></div>`).join(''):`<div class="empty" style="height:auto;padding:40px 0"><p>${q?'Aucun membre ne correspond.':'Tu es seul pour l’instant. Invite ta crew.'}</p></div>`}
+function searchV(){return`<div class="prof"><h2>Chercher</h2><input type="text" id="sq" placeholder="Pseudo ou nom" style="margin:12px 0" autocomplete="off"><div id="sr">${srRows('')}</div></div>`}
+function srRender(){const e=$('#sq');if(e)$('#sr').innerHTML=srRows(e.value.trim().toLowerCase())}
+document.addEventListener('input',e=>{if(e.target.id==='sq')srRender()});
+
+async function toggleSet(map,key,tbl){const arr=map[key]=map[key]||[],on=arr.includes(me);map[key]=on?arr.filter(x=>x!==me):[...arr,me];patch();
+  const r=on?await sb.from(tbl).delete().match({vid:key,uid:me}):await sb.from(tbl).insert({vid:key,uid:me});
+  if(r.error){toast('Action impossible, réessaie');await load();draw()}}
+async function share(v){const d={title:'Mali Kisè',text:`@${hn(v.uid)} sur Mali Kisè`,url:location.href.split('#')[0]};
+  try{if(navigator.share){await navigator.share(d);return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(d.url);toast('Lien copié')}catch(e){toast('Partage indisponible ici')}}
+async function dl(v){try{const b=await(await fetch(url(v.path))).blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`mali-kise-${hn(v.uid)}.${ext(v)}`;document.body.appendChild(a);a.click();a.remove();toast('Téléchargement lancé')}catch(e){toast('Téléchargement impossible')}}
+const errTxt=e=>e&&e.message?e.message:'réessaie';
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,p=b.closest('.post'),v=p&&find(p.dataset.id);
+  if(a==='amode'){mode=mode==='login'?'signup':'login';aerr='';$('#mn').innerHTML=authV()}
+  else if(a==='login'||a==='signup'){const email=$('#em').value.trim(),password=$('#pw').value;
+    if(!email||password.length<6){aerr='Email et mot de passe (6 caractères min.) requis';draw();return}
+    b.disabled=true;
+    if(a==='login'){const{error}=await sb.auth.signInWithPassword({email,password});aerr=error?'Email ou mot de passe incorrect':''}
+    else{const{data,error}=await sb.auth.signUp({email,password});aerr=error?error.message:(!data.session?'Compte créé. Vérifie ton email pour confirmer, puis connecte-toi.':'')}
+    b.disabled=false;draw()}
+  else if(a==='out'){await sb.auth.signOut();P={};V=[]}
+  else if(a==='join'){const h=$('#jh').value.trim().toLowerCase(),n=$('#jname').value.trim(),er=$('#je');
+    if(!/^[a-z0-9_.]{3,20}$/.test(h)){er.textContent='Pseudo : 3 à 20 caractères (lettres, chiffres, _ .)';return}
+    const{error}=await sb.from('profiles').insert({id:me,handle:h,name:n});
+    if(error){er.textContent=error.code==='23505'?'Ce pseudo est déjà pris':'Erreur : '+error.message;return}
+    await load();draw()}
+  else if(a==='tab'){tab=b.dataset.t;feedList=null;if(tab==='prof'){viewU=me;ptab='mine'}draw()}
+  else if(a==='pt'){ptab=b.dataset.t;draw()}
+  else if(a==='pu'){viewU=b.dataset.u;tab='prof';ptab='mine';feedList=null;draw()}
+  else if(a==='ft'){ftab=b.dataset.t;rs=true;draw()}
+  else if(a==='open'){const u=viewU||me;feedList=(ptab==='mine'?V.filter(x=>x.uid===u):V.filter(x=>(R[x.id]||[]).includes(u))).map(x=>x.id);startId=b.dataset.id;tab='feed';draw()}
+  else if(a==='tog'){e.target.paused?e.target.play():e.target.pause()}
+  else if(a==='snd'){muted=!muted;document.querySelectorAll('.post video').forEach(x=>x.muted=muted);document.querySelectorAll('[data-a=snd] i').forEach(i=>i.textContent=muted?'🔇':'🔊')}
+  else if(a==='like')toggleSet(L,v.id,'likes');
+  else if(a==='rep'){toggleSet(R,v.id,'reposts');toast((R[v.id]||[]).includes(me)?'Reposté sur ton profil':'Repost retiré')}
+  else if(a==='fol'){const u=b.dataset.u,on=isF(u);Fm[me]=on?(Fm[me]||[]).filter(x=>x!==u):[...(Fm[me]||[]),u];Fr[u]=on?(Fr[u]||[]).filter(x=>x!==me):[...(Fr[u]||[]),me];
+    if(tab==='feed')patch();else if(tab==='search')srRender();else draw();
+    const r=on?await sb.from('follows').delete().match({follower:me,followee:u}):await sb.from('follows').insert({follower:me,followee:u});if(r.error){toast('Action impossible');await load();draw()}}
+  else if(a==='share')share(v);
+  else if(a==='dl')dl(v);
+  else if(a==='rm')confirmDel(v);
+  else if(a==='cm')comments(v);
+  else if(a==='edit')editProfile();
+  else if(a==='up')upload();
+});
+function sheet(html){const s=document.createElement('div');s.className='shade';s.innerHTML=`<div class="sheet">${html}</div>`;s.addEventListener('click',e=>{if(e.target===s){s.querySelectorAll('video').forEach(x=>x.pause());s.remove();s._x&&s._x()}});document.body.appendChild(s);return s}
+function confirmDel(v){const s=sheet(`<h3>Supprimer cette vidéo ?</h3><p>Elle disparaîtra pour tout le monde.</p><div class="row"><button class="btn gh" id="no">Annuler</button><button class="btn" style="background:var(--tag);color:#fff" id="yes">Supprimer</button></div>`);
+  s.querySelector('#no').onclick=()=>s.remove();
+  s.querySelector('#yes').onclick=async()=>{s.remove();const{error}=await sb.from('videos').delete().eq('id',v.id);if(error){toast('Suppression impossible');return}sb.storage.from('media').remove([v.path]);V=V.filter(x=>x.id!==v.id);toast('Vidéo supprimée');draw()}}
+function comments(v){const s=sheet('');const sh=s.firstChild;
+  const r=()=>{if(!s.isConnected){cmRender=null;return}const c=C[v.id]||[],ty=sh.querySelector('#ci'),val=ty?ty.value:'';
+    sh.innerHTML=`<h3>${c.length} commentaire${c.length>1?'s':''}</h3><div>${c.map(x=>`<div class="cm"><b>@${esc(hn(x.uid))}</b> ${esc(x.body)}</div>`).join('')||'<p style="color:var(--mute)">Aucun commentaire. Lance la discussion.</p>'}</div><div class="row"><input type="text" id="ci" placeholder="Ajouter un commentaire" maxlength="200"><button class="btn sp" style="width:auto" id="cs">Publier</button></div>`;
+    const i=sh.querySelector('#ci');i.value=val;
+    const go=async()=>{const x=i.value.trim();if(!x)return;i.value='';const{error}=await sb.from('comments').insert({vid:v.id,uid:me,body:x});if(error){toast('Commentaire impossible');return}(C[v.id]=C[v.id]||[]).push({vid:v.id,uid:me,body:x});r();patch()};
+    sh.querySelector('#cs').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}};
+  cmRender=r;s._x=()=>{cmRender=null};r()}
+
+function editProfile(){const p=P[me]||{};let avBlob=null;
+  const s=sheet(`<h3>Modifier le profil</h3><div class="row" style="align-items:center"><span id="ap">${avH(me,'big')}</span><label class="btn gh sm" style="cursor:pointer;color:var(--paper)">Changer la photo<input type="file" id="af" accept="image/*" hidden></label></div><label>Nom affiché<input type="text" id="en" maxlength="30" value="${esc(p.name||'')}" placeholder="${esc(hn(me))}"></label><label>Pseudo<input type="text" id="eu" maxlength="20" value="${esc(hn(me))}"></label><label>Bio<input type="text" id="eb" maxlength="120" value="${esc(p.bio||'')}"></label><div class="err" id="ee"></div><button class="btn sp" id="es">Enregistrer</button>`);
+  const q=x=>s.querySelector(x);
+  q('#af').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);c.toBlob(bl=>{avBlob=bl;q('#ap').innerHTML=`<span class="av big"><img src="${URL.createObjectURL(bl)}" alt=""></span>`},'image/jpeg',.8)};im.src=URL.createObjectURL(f)};
+  q('#es').onclick=async()=>{const nu=q('#eu').value.trim().toLowerCase(),er=q('#ee'),bt=q('#es');
+    if(!/^[a-z0-9_.]{3,20}$/.test(nu)){er.textContent='Pseudo : 3 à 20 caractères (lettres, chiffres, _ .)';return}
+    bt.disabled=true;let avatar=p.avatar||'';
+    if(avBlob){const path=`${me}/avatar-${Date.now()}.jpg`,u=await sb.storage.from('media').upload(path,avBlob,{contentType:'image/jpeg'});if(u.error){er.textContent='Photo impossible : '+u.error.message;bt.disabled=false;return}avatar=path}
+    const{error}=await sb.from('profiles').update({handle:nu,name:q('#en').value.trim(),bio:q('#eb').value.trim(),avatar}).eq('id',me);
+    if(error){er.textContent=error.code==='23505'?'Ce pseudo est déjà pris':'Erreur : '+error.message;bt.disabled=false;return}
+    s.remove();toast('Profil mis à jour');await load();draw()}}
+
+function upload(){let stream,rec,chunks=[],blob,type;
+  const s=sheet(`<h3>Poster une vidéo</h3>
+<div id="s1" class="row"><label class="btn sp" style="cursor:pointer">Importer<input type="file" id="fi" accept="video/*" hidden></label><button class="btn gh" id="cam">Filmer</button></div>
+<div id="s2" class="hide"><video id="lv" muted playsinline autoplay></video><div class="row" style="margin-top:10px"><button class="btn gh sm" id="fl">⟲ Retourner</button><button class="btn" style="background:var(--tag);color:#fff" id="rc">● Enregistrer</button></div></div>
+<div id="s3" class="hide" style="display:grid;gap:12px"><video id="pv" controls playsinline></video><input type="text" id="cp" placeholder="Légende (facultatif)" maxlength="140"><button class="btn sp" id="pub">Publier</button></div>
+<p style="color:var(--mute);font-size:13px">Vidéo de 50 Mo maximum.</p>`);
+  const q=x=>s.querySelector(x),stop=()=>stream&&stream.getTracks().forEach(t=>t.stop());
+  s.addEventListener('click',e=>{if(e.target===s)stop()});
+  const review=()=>{q('#s1').classList.add('hide');q('#s2').classList.add('hide');q('#s3').classList.remove('hide');q('#pv').src=URL.createObjectURL(blob)};
+  q('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>50*1024*1024){toast('Fichier trop lourd (50 Mo max)');return}blob=f;type=f.type||'video/mp4';review()};
+  let face='user';const openCam=async()=>{try{stop();stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1280},height:{ideal:720}},audio:true});q('#lv').srcObject=stream;q('#lv').style.transform=face==='user'?'scaleX(-1)':'';q('#s1').classList.add('hide');q('#s2').classList.remove('hide')}catch(e){toast('Caméra indisponible. Importe un fichier à la place.')}};
+  q('#cam').onclick=openCam;q('#fl').onclick=()=>{if(rec&&rec.state==='recording')return;face=face==='user'?'environment':'user';openCam()};
+  q('#rc').onclick=()=>{if(rec&&rec.state==='recording'){rec.stop();return}
+    const mt=['video/webm;codecs=vp9,opus','video/webm','video/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+    if(!mt){toast('Enregistrement non supporté ici');return}
+    chunks=[];rec=new MediaRecorder(stream,{mimeType:mt,videoBitsPerSecond:1500000,audioBitsPerSecond:96000});rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+    rec.onstop=()=>{type=mt.split(';')[0];blob=new Blob(chunks,{type});stop();review()};
+    rec.start();let n=0;const t=setInterval(()=>{n++;q('#rc').textContent=`■ Arrêter · ${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;if(n>=120)rec.stop()},1000);rec.addEventListener('stop',()=>clearInterval(t));q('#rc').textContent='■ Arrêter · 0:00'};
+  q('#pub').onclick=async()=>{const bt=q('#pub');bt.disabled=true;bt.textContent='Envoi…';
+    const x=type.includes('mp4')?'mp4':type.includes('quicktime')?'mov':'webm',path=`${me}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${x}`;
+    const u=await sb.storage.from('media').upload(path,blob,{contentType:type});
+    if(u.error){bt.disabled=false;bt.textContent='Publier';toast('Envoi impossible : '+errTxt(u.error));return}
+    const r=await sb.from('videos').insert({uid:me,caption:q('#cp').value.trim(),path,mime:type});
+    if(r.error){bt.disabled=false;bt.textContent='Publier';toast('Publication impossible : '+errTxt(r.error));return}
+    s.remove();toast('Vidéo postée');tab='feed';feedList=null;ftab='all';rs=true;await load();draw()};
+}
+
+(async()=>{
+  if(SUPABASE_URL.startsWith('COLLE')){state='config';draw();return}
+  if(!window.supabase){state='nolib';draw();return}
+  sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  sb.auth.onAuthStateChange((_e,s)=>{const id=s&&s.user?s.user.id:null;if(id!==me)setTimeout(()=>setUser(s),0)});
+  const{data}=await sb.auth.getSession();
+  if(!me)await setUser(data.session);
+  sb.channel('live').on('postgres_changes',{event:'*',schema:'public'},reloadSoon).subscribe();
+})();
+</script>
+</body>
+</html>
